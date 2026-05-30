@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: Dinámica y Táctica del Balonmano</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- PWA Manifest (Data URI) -->
+    <link rel="manifest" id="manifest-placeholder">
+
+    <style>
+        /* === VARIABLES & TEMA DARK PREMIUM === */
+        :root {
+            --bg-base: #05080c; 
+            --bg-panel: rgba(15, 25, 40, 0.85); 
+            --border-glass: rgba(255, 255, 255, 0.15);
+            --accent-cyan: #00e5ff;
+            --accent-amber: #ffaa00;
+            --text-main: #ffffff; 
+            --text-muted: #f1f5f9; 
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main) !important;
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Forzar colores sobre las clases de Bootstrap */
+        p, h1, h2, h3, h4, h5, h6, li, span, div {
+            color: var(--text-main);
+        }
+        
+        .text-muted {
+            color: var(--text-muted) !important;
+            font-weight: 400;
+        }
+
+        /* Accesibilidad: Alto Contraste */
+        body.high-contrast {
+            --bg-base: #000000;
+            --bg-panel: #111111;
+            --border-glass: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #ffffff;
+        }
+
+        /* === EFECTOS ESPECIALES === */
+        
+        /* 1. Glassmorphism Base */
+        .glass-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* 2. Scotch VHS Effect (Hero Title) */
+        .vhs-effect {
+            position: relative;
+            color: #ffffff !important;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 
+                2px 0 var(--accent-cyan),
+                -2px 0 rgba(255, 0, 85, 0.8);
+            animation: vhs-glitch 3s infinite alternate;
+        }
+        @keyframes vhs-glitch {
+            0% { text-shadow: 2px 0 var(--accent-cyan), -2px 0 rgba(255,0,85,0.8); }
+            5% { text-shadow: -2px 0 var(--accent-cyan), 2px 0 rgba(255,0,85,0.8); }
+            10% { text-shadow: 2px 0 var(--accent-cyan), -2px 0 rgba(255,0,85,0.8); }
+            100% { text-shadow: 2px 0 var(--accent-cyan), -2px 0 rgba(255,0,85,0.8); }
+        }
+
+        /* 3. Frame Hover Effect */
+        .frame-hover {
+            position: relative;
+        }
+        .frame-hover::before, .frame-hover::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 0;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+            border-radius: 16px;
+            pointer-events: none;
+        }
+        .frame-hover::before { top: 0; left: 0; }
+        .frame-hover::after { bottom: 0; right: 0; }
+        .frame-hover:hover::before {
+            width: 100%; height: 100%;
+            border-top-color: var(--accent-cyan);
+            border-right-color: var(--accent-cyan);
+        }
+        .frame-hover:hover::after {
+            width: 100%; height: 100%;
+            border-bottom-color: var(--accent-cyan);
+            border-left-color: var(--accent-cyan);
+        }
+
+        /* 4. Cubes Hover Effect (Tarjetas 3D) */
+        .cubes-container {
+            perspective: 1000px;
+        }
+        .cube-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .cube-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+            box-shadow: -10px 15px 25px rgba(0, 229, 255, 0.1);
+        }
+
+        /* 5. X-Ray Effect (Cancha y zonas tácticas) - CORREGIDO */
+        .xray-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #0f172a;
+            cursor: crosshair;
+        }
+        .xray-base {
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed var(--border-glass);
+            color: var(--text-main);
+            transition: opacity 0.3s ease; /* Transición suave para ocultar */
+        }
+        
+        /* Ocultar el texto base cuando se hace hover para evitar superposición ilegible */
+        .xray-container:hover .xray-base {
+            opacity: 0;
+        }
+
+        .xray-reveal {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle 120px at var(--x, 50%) var(--y, 50%), rgba(0, 229, 255, 0.15) 0%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .xray-container:hover .xray-reveal { opacity: 1; }
+        
+        .xray-content {
+            border: 1px solid var(--accent-cyan);
+            border-radius: 12px; /* Bordes redondeados para que no sea tan brusco */
+            padding: 2rem;
+            width: 90%;
+            height: 90%;
+            background: rgba(5, 8, 12, 0.95); /* Fondo casi sólido para tapar restos de atrás */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centrar contenido verticalmente */
+        }
+
+        /* === BENTO UI GRID === */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+        .bento-wide { grid-column: 1 / -1; }
+        @media (min-width: 992px) {
+            .bento-tall { grid-row: span 2; }
+            .bento-medium { grid-column: span 2; }
+        }
+
+        /* Típografía y Utilidades */
+        .title-tech {
+            font-size: 1.25rem;
+            color: var(--accent-cyan) !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .metric-value { font-size: 2.5rem; font-weight: bold; color: #ffffff !important; }
+        .metric-label { font-size: 0.85rem; color: var(--accent-amber) !important; text-transform: uppercase; font-weight: bold; }
+        
+        .btn-tech {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .btn-tech:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 15px rgba(0,229,255,0.4); }
+
+        /* Ajustes para el Acordeón de Bootstrap */
+        .accordion-button {
+            background-color: transparent !important;
+            color: #ffffff !important;
+            font-weight: 500;
+            box-shadow: none !important;
+        }
+        .accordion-button:not(.collapsed) {
+            color: var(--accent-cyan) !important;
+        }
+        .accordion-button::after {
+            filter: invert(1);
+        }
+        .accordion-item {
+            border-color: var(--border-glass) !important;
+        }
+        .accordion-body {
+            color: var(--text-muted) !important;
+        }
+
+        /* Botones del Quiz */
+        .btn-outline-secondary {
+            color: #ffffff !important;
+            border-color: var(--border-glass) !important;
+        }
+        .btn-outline-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .btn-success {
+            color: #ffffff !important;
+            background-color: #198754 !important;
+        }
+        .btn-danger {
+            color: #ffffff !important;
+            background-color: #dc3545 !important;
+        }
+
+        /* Accesibilidad: Reducción de movimiento */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="visually-hidden-focusable">Saltar al contenido</a>
+
+    <!-- Botón de accesibilidad -->
+    <button id="btn-contrast" class="btn btn-sm btn-outline-light position-fixed top-0 end-0 m-3 z-3" aria-label="Alternar alto contraste">
+        🌓 Contraste
+    </button>
+
+    <div class="container py-4" id="main-content">
+        
+        <!-- 1. Hero Principal -->
+        <header class="glass-panel text-center mb-4 frame-hover">
+            <h1 class="display-4 vhs-effect mb-3">Balonmano Táctico</h1>
+            <h2 class="h5 text-muted mb-4">Análisis dinámico, reglas y roles en el campo</h2>
+            <p class="lead text-white">Plataforma de exploración pedagógica basada en datos técnicos e históricos del tercer deporte colectivo más relevante. Una visión para la toma de decisiones.</p>
+            <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+                <div class="text-center">
+                    <div class="metric-value">7</div>
+                    <div class="metric-label">Jugadores por equipo</div>
+                </div>
+                <div class="text-center">
+                    <div class="metric-value">60</div>
+                    <div class="metric-label">Minutos por partido</div>
+                </div>
+                <div class="text-center">
+                    <div class="metric-value">40x20</div>
+                    <div class="metric-label">Metros (Cancha)</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. Hub Central (Bento Grid) -->
+        <main class="bento-grid">
+            
+            <!-- Reglas Básicas -->
+            <section class="glass-panel frame-hover" aria-labelledby="title-reglas">
+                <h3 id="title-reglas" class="title-tech">Reglas y Dinámica</h3>
+                <ul class="list-unstyled text-muted lh-lg">
+                    <li>⏱️ <strong class="text-white">Duración:</strong> Dos tiempos de 30 minutos (10m de descanso).</li>
+                    <li>👥 <strong class="text-white">Formación:</strong> 6 jugadores de campo + 1 portero.</li>
+                    <li>✋ <strong class="text-white">Control:</strong> El balón de cuero se sujeta con las yemas de los dedos.</li>
+                    <li>⚖️ <strong class="text-white">Arbitraje:</strong> Dos árbitros con igual autoridad.</li>
+                    <li>⚠️ <strong class="text-white">Sanciones:</strong> Exclusión de 2 min, descalificación y expulsión.</li>
+                </ul>
+            </section>
+
+            <!-- 3. Panel Visual de la Cancha (X-Ray Effect) -->
+            <section class="glass-panel bento-medium xray-container" aria-labelledby="title-cancha" onmousemove="handleXray(event)">
+                <h3 id="title-cancha" class="title-tech">Distribución Espacial (Pasa el cursor)</h3>
+                
+                <!-- Base Visible por defecto -->
+                <div class="xray-base">
+                    <p class="text-white fs-5">Terreno de Juego Estándar</p>
+                    <h4 class="text-white">40 m (Largo) × 20 m (Ancho)</h4>
+                    <p class="small text-muted mt-3">Explora para revelar zonas clave</p>
+                </div>
+                
+                <!-- Revelado al hacer Hover -->
+                <div class="xray-reveal">
+                    <div class="xray-content text-start text-white">
+                        <ul class="mb-0 small lh-lg">
+                            <li><strong class="text-white">Línea de 6m:</strong> Área del portero. Zona restringida.</li>
+                            <li><strong class="text-white">Línea de 7m:</strong> Marca de penalti (lanzamiento crítico).</li>
+                            <li><strong class="text-white">Línea de 9m:</strong> Línea de golpe franco (punteada).</li>
+                            <li><strong class="text-white">Dinámica:</strong> Caídas y planchas para recuperar balones bajos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Módulo del Portero -->
+            <section class="glass-panel frame-hover bento-tall text-center" style="border-color: var(--accent-amber);" aria-labelledby="title-portero">
+                <h3 id="title-portero" class="title-tech" style="color: var(--accent-amber) !important;">El Portero (Key Player)</h3>
+                <div class="my-4">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <p class="text-start text-white fw-medium">La seguridad defensiva depende de este jugador clave. Inicia casi todos los contraataques.</p>
+                <ul class="text-start text-muted small lh-lg mt-3">
+                    <li><strong class="text-white">Atributos:</strong> Rápido, ágil, reflejos, sangre fría.</li>
+                    <li><strong class="text-white">Visión:</strong> Visión de juego absoluta.</li>
+                    <li><strong class="text-white">Momento crítico:</strong> Defensa del penalti en la línea de 7 metros.</li>
+                </ul>
+            </section>
+
+            <!-- 4. Tarjetas de Posiciones (Cubes Hover) -->
+            <section class="glass-panel bento-wide" aria-labelledby="title-posiciones">
+                <h3 id="title-posiciones" class="title-tech">Perfiles y Posiciones de Campo</h3>
+                <p class="text-white small mb-4">Requisitos base: potentes, explosivos, rápidos y técnicos. La envergadura determina el rol.</p>
+                
+                <div class="row g-3 cubes-container">
+                    <!-- Central / Defensas -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-panel cube-card h-100 p-3">
+                            <h4 class="h5 text-white">Centro / Laterales</h4>
+                            <span class="badge bg-secondary mb-2 text-white">Ataque y Defensa</span>
+                            <p class="small text-muted mb-0">Altura promedio: 1.95m - 2.00m. Aportan potencia de lanzamiento desde la línea de 9m y bloqueos defensivos.</p>
+                        </div>
+                    </div>
+                    <!-- Extremos -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-panel cube-card h-100 p-3">
+                            <h4 class="h5 text-white">Extremos (Izq/Der)</h4>
+                            <span class="badge bg-secondary mb-2 text-white">Juego Exterior</span>
+                            <p class="small text-muted mb-0">Más bajos pero con elasticidad extrema. Encargados de encarar la portería saltando casi sin ángulo desde las bandas laterales.</p>
+                        </div>
+                    </div>
+                    <!-- Pivote -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-panel cube-card h-100 p-3">
+                            <h4 class="h5 text-white">Pivote</h4>
+                            <span class="badge bg-secondary mb-2 text-white">Infiltración</span>
+                            <p class="small text-muted mb-0">Se ubica entre la defensa rival (línea de 6m). Su labor táctica incluye bloqueos, fijación defensiva y creación de espacios.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Técnicas de Lanzamiento (Acordeón) -->
+            <section class="glass-panel bento-medium" aria-labelledby="title-tecnicas">
+                <h3 id="title-tecnicas" class="title-tech">Técnicas de Lanzamiento</h3>
+                
+                <div class="accordion accordion-flush" id="accordionTecnicas">
+                    <!-- Suspensión -->
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-suspension">
+                                Lanzamiento en Suspensión
+                            </button>
+                        </h2>
+                        <div id="flush-suspension" class="accordion-collapse collapse" data-bs-parent="#accordionTecnicas">
+                            <div class="accordion-body text-muted small lh-lg">El jugador marca los pasos y salta en suspensión para sobrepasar a la defensa en altura, ensayando el tiro durante la caída.</div>
+                        </div>
+                    </div>
+                    <!-- Salto -->
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-salto">
+                                Lanzamiento en Salto
+                            </button>
+                        </h2>
+                        <div id="flush-salto" class="accordion-collapse collapse" data-bs-parent="#accordionTecnicas">
+                            <div class="accordion-body text-muted small lh-lg">El jugador salta consiguiendo mayor longitud horizontal, superando a la defensa por alto antes de entrar al área.</div>
+                        </div>
+                    </div>
+                    <!-- Cadera -->
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-cadera">
+                                Lanzamiento desde la Cadera
+                            </button>
+                        </h2>
+                        <div id="flush-cadera" class="accordion-collapse collapse" data-bs-parent="#accordionTecnicas">
+                            <div class="accordion-body text-muted small lh-lg">Se realiza ocultando el balón, sorprendiendo a la defensa y al portero mediante un tiro rápido desde abajo.</div>
+                        </div>
+                    </div>
+                    <!-- Apoyo -->
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-apoyo">
+                                Lanzamiento en Apoyo
+                            </button>
+                        </h2>
+                        <div id="flush-apoyo" class="accordion-collapse collapse" data-bs-parent="#accordionTecnicas">
+                            <div class="accordion-body text-muted small lh-lg">Mantiene al menos un pie en el suelo. Permite amagar el tiro y rectificarlo modificando la postura hacia los lados.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 7. Dinámica y Táctica -->
+            <section class="glass-panel frame-hover" aria-labelledby="title-dinamica">
+                <h3 id="title-dinamica" class="title-tech">Conceptos Tácticos</h3>
+                <ul class="list-unstyled text-muted small lh-lg mt-3">
+                    <li><strong class="text-white">Cruce:</strong> Intercambio de posiciones para descolocar.</li>
+                    <li><strong class="text-white">Bloqueo del Pivote:</strong> Obstrucción legal para liberar tiradores.</li>
+                    <li><strong class="text-white">Fijación:</strong> Atraer a un defensor para pasar a un compañero libre.</li>
+                    <li><strong class="text-white">Contraataque:</strong> Transición rápida iniciada desde el portero.</li>
+                    <li><strong class="text-white">Penalti 7m:</strong> Castigo máximo en situación clara de gol.</li>
+                </ul>
+            </section>
+
+            <!-- 8. Autoevaluación Táctica -->
+            <section class="glass-panel bento-wide" aria-labelledby="title-eval">
+                <h3 id="title-eval" class="title-tech">Autoevaluación Táctica</h3>
+                
+                <div id="quiz-container" class="mt-3">
+                    <div class="mb-4" id="question-block">
+                        <p class="fs-5 text-white fw-bold mb-3" id="quiz-question">Cargando pregunta...</p>
+                        <div class="d-flex flex-column gap-3" id="quiz-options"></div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-4 border-top border-secondary pt-3">
+                        <span id="quiz-score" class="text-white fw-bold">Puntaje: 0 / 3</span>
+                        <button id="btn-next" class="btn-tech" style="display: none;">Siguiente</button>
+                        <button id="btn-restart" class="btn-tech" style="display: none;">Reiniciar Test</button>
+                    </div>
+                    
+                    <div id="quiz-feedback" class="mt-3 p-3 rounded fs-6 fw-medium" style="display: none;"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-5 text-center glass-panel pb-3 pt-3">
+            <p class="mb-1 text-muted">Fuente: Coordinación F.A. Anguis / Textos Carolina G. Miranda / Dibujos F.A. Anguis / EL MUNDO.</p>
+            <p class="mb-0 text-muted">Diseñado por: <strong class="text-white fs-6">Yasuri raucana</strong></p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lógica de Interactividad y Datos -->
+    <script>
+        // 1. Alto Contraste Toggle
+        const btnContrast = document.getElementById('btn-contrast');
+        btnContrast.addEventListener('click', () => {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        // 2. Efecto X-Ray en Cancha
+        function handleXray(e) {
+            const container = e.currentTarget;
+            const reveal = container.querySelector('.xray-reveal');
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            reveal.style.setProperty('--x', `${x}px`);
+            reveal.style.setProperty('--y', `${y}px`);
+        }
+
+        // 3. Lógica del Quiz (Autoevaluación)
+        const quizData = [
+            {
+                q: "¿Desde qué distancia se lanza el penalti y quién lo defiende principalmente?",
+                options: ["9 metros / Los defensas", "6 metros / El pivote", "7 metros / El portero"],
+                answer: 2,
+                feedback: "Correcto. El lanzamiento de 7 metros es la jugada defensiva más importante del portero."
+            },
+            {
+                q: "¿Qué característica táctica define mejor a los jugadores Extremos?",
+                options: ["Miden 2 metros y defienden el centro.", "Tienen elasticidad para saltar sin ángulo desde las bandas.", "Solo se encargan de iniciar el contraataque."],
+                answer: 1,
+                feedback: "Exacto. Juegan junto a las líneas laterales y requieren elasticidad para encarar la portería."
+            },
+            {
+                q: "¿Qué técnica de lanzamiento consiste en ocultar el balón para sorprender desde abajo?",
+                options: ["Lanzamiento en suspensión", "Lanzamiento en salto", "Lanzamiento desde la cadera"],
+                answer: 2,
+                feedback: "Correcto. El tiro de cadera busca sorprender a la defensa y al portero."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const qText = document.getElementById('quiz-question');
+        const qOptions = document.getElementById('quiz-options');
+        const qScore = document.getElementById('quiz-score');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const btnNext = document.getElementById('btn-next');
+        const btnRestart = document.getElementById('btn-restart');
+
+        function loadQuestion() {
+            if(currentQuestion >= quizData.length) {
+                return; 
+            }
+            const current = quizData[currentQuestion];
+            qText.textContent = `${currentQuestion + 1}. ${current.q}`;
+            qOptions.innerHTML = '';
+            qFeedback.style.display = 'none';
+            btnNext.style.display = 'none';
+
+            current.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-secondary text-start p-3 fs-6';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                qOptions.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnNode) {
+            const current = quizData[currentQuestion];
+            const isCorrect = (selectedIndex === current.answer);
+            
+            // Disable all buttons
+            Array.from(qOptions.children).forEach(btn => btn.disabled = true);
+            
+            if(isCorrect) {
+                btnNode.classList.replace('btn-outline-secondary', 'btn-success');
+                score++;
+                qFeedback.className = 'mt-3 p-3 rounded fs-6 fw-medium bg-success text-white';
+            } else {
+                btnNode.classList.replace('btn-outline-secondary', 'btn-danger');
+                qOptions.children[current.answer].classList.replace('btn-outline-secondary', 'btn-success');
+                qFeedback.className = 'mt-3 p-3 rounded fs-6 fw-medium bg-danger text-white';
+            }
+            
+            qScore.textContent = `Puntaje: ${score} / ${quizData.length}`;
+            qFeedback.textContent = current.feedback;
+            qFeedback.style.display = 'block';
+            
+            currentQuestion++;
+            btnNext.style.display = currentQuestion < quizData.length ? 'block' : 'none';
+            if(currentQuestion >= quizData.length) {
+                btnRestart.style.display = 'block';
+                qFeedback.innerHTML += "<br><strong class='d-block mt-2 fs-5'>¡Test finalizado!</strong>";
+            }
+        }
+
+        btnNext.onclick = loadQuestion;
+        btnRestart.onclick = () => {
+            currentQuestion = 0;
+            score = 0;
+            qScore.textContent = `Puntaje: 0 / ${quizData.length}`;
+            btnRestart.style.display = 'none';
+            loadQuestion();
+        };
+
+        // Iniciar Quiz
+        loadQuestion();
+
+        // 4. Configuración PWA Embebida (Manifest + Service Worker)
+        const manifestData = {
+            name: "Dinámica y Táctica del Balonmano",
+            short_name: "Balonmano PWA",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#05080c",
+            theme_color: "#00e5ff",
+            description: "Infografía interactiva sobre balonmano."
+        };
+        const manifestString = JSON.stringify(manifestData);
+        document.getElementById('manifest-placeholder').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestString));
+
+        const swCode = `
+            const CACHE_NAME = 'balonmano-pwa-v1';
+            self.addEventListener('install', event => {
+                self.skipWaiting();
+            });
+            self.addEventListener('activate', event => {
+                self.clients.claim();
+            });
+            self.addEventListener('fetch', event => {
+                event.respondWith(fetch(event.request).catch(() => new Response('Contenido Offline')));
+            });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swUrl)
+                    .then(reg => console.log('PWA Service Worker registrado de forma embebida.'))
+                    .catch(err => console.error('Error registrando Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>

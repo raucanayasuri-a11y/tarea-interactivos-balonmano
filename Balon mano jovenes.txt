@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Balonmano</title>
+    <meta name="theme-color" content="#00C853">
+    
+    <!-- PWA Manifest Inline -->
+    <link rel="manifest" id="manifest-placeholder">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= VARIABLES Y RESET (Colores Vivos y Verdes) ================= */
+        :root {
+            --primary: #00C853;    /* Verde Vivo (Esmeralda Brillante) */
+            --secondary: #FFD600;  /* Amarillo Intenso */
+            --tertiary: #2962FF;   /* Azul Brillante */
+            --accent1: #FFFFFF;    /* Blanco */
+            --accent2: #FF6D00;    /* Naranja Eléctrico */
+            --bg-color: #F4FFF8;   /* Fondo blanco ligeramente menta */
+            --text-dark: #1A2E20;  /* Texto oscuro con tinte verde */
+            --font-title: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ================= ANIMACIONES ================= */
+        @keyframes holoGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ================= ENCABEZADO Y GUÍA ================= */
+        header {
+            background: linear-gradient(135deg, var(--primary), #009624);
+            color: white;
+            padding: 5rem 1rem 3rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 10px 20px rgba(0, 200, 83, 0.2);
+        }
+
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .guide-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            font-weight: 500;
+            font-size: 1.1rem;
+            max-width: 85%;
+            border: 4px solid var(--tertiary);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 0 15px 15px 15px;
+            border-style: solid;
+            border-color: transparent transparent var(--tertiary) transparent;
+        }
+
+        /* ================= IDEA CENTRAL (Tarjeta Holográfica) ================= */
+        .card-holographic {
+            background: linear-gradient(135deg, var(--primary), var(--tertiary), var(--secondary), var(--primary));
+            background-size: 300% 300%;
+            animation: holoGradient 6s ease infinite;
+            border-radius: 25px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-holographic:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-holographic h2 { color: white; font-size: 2.2rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .card-holographic .huge-text { font-size: 5rem; font-weight: 900; line-height: 1; text-shadow: 5px 5px 0 rgba(0,0,0,0.2); margin: 15px 0;}
+        .card-holographic p { font-size: 1.4rem; font-weight: 500; margin-top: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);}
+
+        /* ================= DATOS CLAVE (Tarjeta de Doble Cara) ================= */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 250px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            border: 4px solid;
+            background-color: white;
+        }
+
+        .flip-card-front {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .flip-card-front span { font-size: 3rem; margin-bottom: 10px;}
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            border-color: var(--primary);
+        }
+
+        /* Colores específicos para bordes frontales e íconos */
+        .card-1 { border-color: var(--primary); } .card-1 .flip-card-front { color: var(--primary); }
+        .card-2 { border-color: var(--tertiary); } .card-2 .flip-card-front { color: var(--tertiary); }
+        .card-3 { border-color: var(--accent2); } .card-3 .flip-card-front { color: var(--accent2); }
+        .card-4 { border-color: #E91E63; } .card-4 .flip-card-front { color: #E91E63; }
+
+        /* ================= PASOS (Tarjeta Turística/Paso a Paso) ================= */
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            border-left: 8px solid var(--primary);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateX(10px) scale(1.01);
+            border-left-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 1.5rem;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .step-card:hover .step-number { color: var(--accent2); }
+
+        .step-content h3 { text-align: left; margin-bottom: 5px; font-size: 1.4rem; color: var(--text-dark);}
+
+        /* ================= EL CAMPO (SVG) ================= */
+        .field-container {
+            background: var(--primary);
+            border-radius: 25px;
+            padding: 2.5rem 1rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 200, 83, 0.3);
+            text-align: center;
+        }
+        
+        .field-container h2 { color: white; margin-bottom: 1.5rem; text-shadow: 2px 2px 0 rgba(0,0,0,0.1);}
+
+        /* ================= EL PORTERO (Tarjeta de Perfil con Efecto Hover) ================= */
+        .profile-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            margin: 2rem auto;
+            max-width: 400px;
+            text-align: center;
+            border: 5px solid var(--tertiary);
+        }
+
+        .profile-header {
+            background: var(--tertiary);
+            color: white;
+            padding: 2.5rem 1rem;
+            font-size: 4rem;
+            transition: padding 0.4s ease;
+        }
+
+        .profile-body {
+            padding: 2rem;
+            background: white;
+            transform: translateY(0);
+            transition: background 0.4s ease;
+        }
+
+        .profile-card:hover .profile-header {
+            padding: 1rem;
+        }
+
+        .profile-card:hover .profile-body {
+            background: var(--secondary);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+            margin-top: 5rem;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        footer h2 { color: var(--primary); margin-bottom: 1.5rem; text-shadow: 1px 1px 0px rgba(0,0,0,0.5);}
+        footer p { margin-bottom: 0.5rem; font-size: 1rem; opacity: 0.9; }
+        footer .credits { font-size: 0.8rem; opacity: 0.7; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;}
+
+        /* Responsividad */
+        @media (max-width: 600px) {
+            .card-holographic .huge-text { font-size: 3.5rem; }
+            header h1 { font-size: 2.3rem; }
+            .step-card { padding: 1rem; }
+            .step-number { font-size: 2.3rem; margin-right: 1rem;}
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header>
+        <h1>Guía de Balonmano</h1>
+        <div class="badge">El deporte de los goles rápidos</div>
+    </header>
+
+    <!-- GUÍA (Texto Reorganizado) -->
+    <div class="guide-container">
+        <div class="speech-bubble" role="status" aria-live="polite">
+            <strong>¡Bienvenido a la cancha!</strong> 🤾‍♂️<br>
+            El balonmano es un deporte súper rápido y emocionante.<br>
+            <em>¡Desliza hacia abajo y descubre cómo jugar!</em>
+        </div>
+    </div>
+
+    <!-- IDEA CENTRAL (Tarjeta Holográfica) -->
+    <section>
+        <div class="card-holographic">
+            <h2>EL OBJETIVO PRINCIPAL</h2>
+            <div class="huge-text">GOL</div>
+            <p>El objetivo es marcar el mayor número de goles en la portería del equipo adversario.</p>
+        </div>
+    </section>
+
+    <!-- DATOS CLAVE (Tarjeta de Doble Cara con Efecto Volteo) -->
+    <section>
+        <h2>Datos Clave del Balonmano</h2>
+        <div class="grid-2x2">
+            <!-- Tarjeta 1 -->
+            <div class="flip-card card-1" tabindex="0" aria-label="Tarjeta sobre número de jugadores. Pasa el cursor para ver la respuesta.">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                        ¿Cuántos juegan?
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Son <strong>7 jugadores por equipo</strong> de hoy en día (¡primero lo jugaban 11 como el fútbol!).</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta 2 -->
+            <div class="flip-card card-2" tabindex="0" aria-label="Tarjeta sobre la duración. Pasa el cursor para ver la respuesta.">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path><path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        ¿Cuánto dura?
+                    </div>
+                    <div class="flip-card-back">
+                        <p>La duración de un partido es de <strong>dos tiempos de 30 minutos cada uno</strong> con otros diez de descanso.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta 3 -->
+            <div class="flip-card card-3" tabindex="0" aria-label="Tarjeta sobre el balón. Pasa el cursor para ver la respuesta.">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-1.63.49-3.15 1.34-4.41L16.41 18.66C15.15 19.51 13.63 20 12 20zM18.66 16.41L7.34 5.34C8.6 4.49 10.12 4 12 4c4.41 0 8 3.59 8 8 0 1.63-.49 3.15-1.34 4.41z"></path></svg>
+                        El Balón
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Está hecho de cuero. ¡Muy importante: se sujeta firmemente <strong>con las yemas de los dedos</strong>!.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta 4 -->
+            <div class="flip-card card-4" tabindex="0" aria-label="Tarjeta sobre las reglas. Pasa el cursor para ver la respuesta.">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5v-3.08l2.6 1.3 1-1.72L14 11.52 16.6 10.2l-1-1.72L13 9.77V7h-2v2.77l-2.6-1.3-1 1.72L10 11.52l-2.6 1.3 1 1.72L11 13.42V16.5h2zM7.2 16h3.6V14.5H7.2V16zm9.2 0h3.6V14.5H16.4V16z"></path></svg>
+                        Sanciones
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Dos árbitros vigilan la conducta. Las sanciones más corrientes son la <strong>exclusión de dos minutos</strong>, la descalificación y la expulsión.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASOS PARA ANOTAR (Tarjeta Turística/Paso a Paso) -->
+    <section>
+        <h2>Técnicas de Lanzamiento a Portería</h2>
+        <div class="step-list">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Apoyo</h3>
+                    <p>El jugador mantiene al menos un pie en el suelo pudiendo amagar el tiro y rectificarlo.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Cadera</h3>
+                    <p>El lanzamiento desde la cadera se realiza ocultando el balón y sorprendiendo a la defensa en un tiro desde abajo.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Suspensión</h3>
+                    <p>El jugador salta en suspensión para sobrepasar a la defensa en altura ensayando el tiro en la caída.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EL CAMPO (SVG) -->
+    <section>
+        <div class="field-container">
+            <h2>El Campo de Juego</h2>
+            <svg viewBox="0 0 400 200" width="100%" height="auto" style="background:#009624; border: 4px solid white; border-radius: 10px;">
+                <!-- Línea central -->
+                <line x1="200" y1="0" x2="200" y2="200" stroke="white" stroke-width="2"/>
+                <!-- Círculo central -->
+                <circle cx="200" cy="100" r="20" stroke="white" stroke-width="2" fill="none"/>
+                <!-- Área izquierda 6m -->
+                <path d="M0 40 A60 60 0 0 1 60 100 A60 60 0 0 1 0 160" fill="#00C853" stroke="white" stroke-width="2"/>
+                <!-- Área derecha 6m -->
+                <path d="M400 40 A60 60 0 0 0 340 100 A60 60 0 0 0 400 160" fill="#00C853" stroke="white" stroke-width="2"/>
+                <!-- Líneas de 7m (Penalti) -->
+                <line x1="70" y1="95" x2="70" y2="105" stroke="white" stroke-width="3"/>
+                <line x1="330" y1="95" x2="330" y2="105" stroke="white" stroke-width="3"/>
+                <!-- Textos -->
+                <text x="200" y="190" fill="white" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle">Largo: 40m</text>
+                <text x="15" y="100" fill="white" font-size="12" font-family="sans-serif" font-weight="bold" transform="rotate(-90 15 100)" text-anchor="middle">Ancho: 20m</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- EL PORTERO (Tarjeta de Perfil con Efecto Hover) -->
+    <section>
+        <h2>Un Jugador Fundamental</h2>
+        <div class="profile-card" tabindex="0">
+            <div class="profile-header">
+                🧤
+            </div>
+            <div class="profile-body">
+                <h3>El Portero</h3>
+                <p>Es uno de los jugadores clave... Un buen portero no sólo debe ser rápido, muy ágil, con muy buenos reliejos y sangre fría, sino que ha de tener una gran visión de juego.</p>
+                <p>La jugada más importante del portero es el penalti, en el que defiende el lanzamiento de 7m.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Fundamentos del Balonmano</h2>
+        <p>Diseño y Desarrollo por: <strong>Yasuri raucana</strong></p>
+        <p>Universidad Tecnológica del Perú</p>
+        
+        <div class="credits">
+            <p><strong>Fuente de información:</strong> Coordina F.A. Anguís · Textos Carolina G. Miranda · Dibujos F.A. Anguís / EL MUNDO.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // === GENERACIÓN DEL MANIFEST INLINE PARA PWA ===
+        const manifestData = {
+            "name": "Guía de Balonmano",
+            "short_name": "Balonmano",
+            "start_url": ".",
+            "display": "standalone",
+            "background_color": "#F4FFF8",
+            "theme_color": "#00C853",
+            "icons": [{
+                "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='192' height='192'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-1.63.49-3.15 1.34-4.41L16.41 18.66C15.15 19.51 13.63 20 12 20zM18.66 16.41L7.34 5.34C8.6 4.49 10.12 4 12 4c4.41 0 8 3.59 8 8 0 1.63-.49 3.15-1.34 4.41z' fill='%2300C853'/></svg>",
+                "sizes": "192x192",
+                "type": "image/svg+xml"
+            }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+        // === SERVICE WORKER BÁSICO (INLINE) ===
+        const swCode = `
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+            self.addEventListener('fetch', (e) => {
+                e.respondWith(fetch(e.request).catch(() => new Response('App Offline Mode')));
+            });
+        `;
+        const swBlob = new Blob([swCode], {type: 'application/javascript'});
+        const swURL = URL.createObjectURL(swBlob);
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(swURL).catch(err => console.log('SW fallback error', err));
+        }
+    </script>
+</body>
+</html>
